@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f3e8">
+<title>امپراتوری ویکتور Pro-Lite 8.0</title>
+<style>
+:root{--navy:#101a35;--navy2:#1c2b50;--gold:#d8b45a;--red:#a92d3b;--cream:#f4f1e9;--green:#28794d;--muted:#667085}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:linear-gradient(145deg,#ece9e1,#faf9f5);font-family:Tahoma,sans-serif;color:#17213a}
+.app{max-width:760px;margin:auto}header{text-align:center;padding:15px 8px 18px}h1{font-size:24px;color:var(--navy);margin:0 0 7px}.sub{color:#8b6a23;font-size:12px}
+.panel{background:#fff;border:1px solid #d8c58c;border-radius:15px;padding:14px;margin:12px 0;box-shadow:0 5px 16px #17213a12}
+h2{font-size:15px;color:var(--navy2);border-bottom:2px solid var(--gold);padding-bottom:8px;margin:0 0 12px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #c9b36f;border-radius:9px;margin:5px 0;font:13px Tahoma;background:#fff;color:#17213a}
+textarea{min-height:75px;resize:vertical}.btn{border:0;border-radius:9px;padding:10px 12px;margin:4px 0;background:linear-gradient(135deg,#d9b85f,#a9832d);color:#fff;font:bold 12px Tahoma;cursor:pointer}.btn.dark{background:linear-gradient(135deg,#26385f,#101a35)}.btn.red{background:linear-gradient(135deg,#b43a48,#791e2a)}.btn.green{background:linear-gradient(135deg,#32915d,#1d633d)}.btn.gray{background:#647084}.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:10px;border-radius:9px;background:#f7f5ef;border-right:4px solid var(--gold);font-size:12px}.stat b{float:left;color:#8b2633}
+.item{border:1px solid #d8c58c;border-radius:9px;padding:9px;text-align:center;background:#fcfbf8;font-size:11px;cursor:pointer;min-height:62px}.item.owned{border-color:#3a9a62;background:#edf8f0}.price{display:block;color:#9a2936;font-weight:bold;margin-top:5px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border:1px solid #e6dfcc;border-radius:8px;margin:6px 0;font-size:12px}.row .meta{color:var(--muted);font-size:10px;margin-top:4px}.row button{flex-shrink:0}
+.notice{padding:10px;border-radius:9px;background:#f5f2e8;font-size:12px;line-height:1.8;margin-top:8px}.danger{background:#fff0ef;color:#8b2028;border:1px solid #e8b6b6}.success{background:#edf8f0;color:#23613b}.hidden{display:none!important}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.tabs button{flex:1;min-width:100px}.small{font-size:10px;color:var(--muted);line-height:1.7}.pill{display:inline-block;border-radius:20px;padding:3px 8px;background:#f1e8ca;color:#71551c;font-size:10px}
+.modal{position:fixed;inset:0;background:#101a35bb;display:flex;align-items:center;justify-content:center;padding:15px;z-index:20}.modalbox{background:#fff;border-radius:15px;border:2px solid var(--gold);padding:17px;width:min(460px,100%);max-height:85vh;overflow:auto}.modalbox h3{margin:0 0 10px;color:var(--navy)}
+footer{text-align:center;color:#7a7a7a;font-size:14px;font-weight:bold;padding:18px}.creator{display:inline-block;font-size:18px;font-weight:900;color:#8b6a23;margin-top:3px}
+@media(min-width:620px){.statgrid{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
+
+/* کلاسیک سلطنتی: سفید عاجی و طلایی مات */
+:root{
+  --navy:#4b3b22;
+  --navy2:#725b32;
+  --gold:#b89545;
+  --red:#9b4b42;
+  --cream:#fbf8ef;
+  --green:#587653;
+  --muted:#81765f;
+}
+body{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(214,190,133,.18),transparent 42%),
+    linear-gradient(135deg,#f3eee1 0%,#fffdf8 48%,#eee6d4 100%);
+  color:#4b402d;
+}
+.app{max-width:780px}
+header{
+  padding:24px 12px 22px;
+  border:1px solid #d6c18a;
+  border-radius:18px;
+  margin:2px 0 14px;
+  background:linear-gradient(180deg,#fffefa,#f6f0df);
+  box-shadow:0 7px 22px rgba(104,81,35,.10),inset 0 0 0 4px rgba(184,149,69,.08);
+  position:relative;
+}
+header:before,header:after{
+  content:"❧";
+  position:absolute;top:50%;transform:translateY(-50%);
+  color:#b89545;font-size:25px;opacity:.75
+}
+header:before{left:16px}header:after{right:16px}
+h1{
+  color:#6b5125;
+  font-family:Georgia,Tahoma,serif;
+  letter-spacing:.2px;
+  text-shadow:0 1px 0 #fff;
+}
+.sub{color:#987a3d;letter-spacing:.25px}
+.panel{
+  background:linear-gradient(155deg,#fffefa 0%,#fff 58%,#faf6eb 100%);
+  border:1px solid #d8c99f;
+  border-radius:13px;
+  box-shadow:0 4px 14px rgba(91,70,31,.075),inset 0 1px 0 #fff;
+}
+h2{
+  color:#6b542b;
+  border-bottom:1px solid #c6a85e;
+  padding-bottom:9px;
+}
+input,select,textarea{
+  background:#fffefa;
+  border:1px solid #d5c18b;
+  color:#51452f;
+  border-radius:7px;
+  box-shadow:inset 0 1px 2px rgba(90,70,35,.04);
+}
+input:focus,select:focus,textarea:focus{
+  outline:2px solid rgba(184,149,69,.22);
+  border-color:#ad8a3d;
+}
+.btn{
+  background:linear-gradient(180deg,#d9c181 0%,#b89545 100%);
+  color:#fffdf6;
+  border:1px solid #a9873d;
+  border-radius:7px;
+  box-shadow:0 2px 4px rgba(91,70,31,.12),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:filter .15s ease,transform .15s ease,box-shadow .15s ease;
+}
+.btn:hover{filter:brightness(1.045);box-shadow:0 3px 7px rgba(91,70,31,.16)}
+.btn:active{transform:translateY(1px)}
+.btn.dark{
+  background:linear-gradient(180deg,#8b7954,#655333);
+  border-color:#5e4b2c;
+}
+.btn.red{
+  background:linear-gradient(180deg,#b96e61,#91483f);
+  border-color:#88443b;
+}
+.btn.green{
+  background:linear-gradient(180deg,#819575,#5e7656);
+  border-color:#526b4c;
+}
+.btn.gray{background:linear-gradient(180deg,#a9a18f,#817967);border-color:#817967}
+.stat{
+  background:linear-gradient(145deg,#fffefa,#f5efdf);
+  border:1px solid #e6dcc0;
+  border-right:4px solid #b89545;
+  color:#5b4b30;
+}
+.stat b{color:#8b713a}
+.item{
+  background:linear-gradient(145deg,#fffefa,#f8f3e6);
+  border:1px solid #d9c99d;
+  color:#5c4c31;
+}
+.item.owned{border-color:#879a78;background:#f0f4eb}
+.price{color:#94763a}
+.row{border-color:#e6dcc4;background:rgba(255,253,247,.72)}
+.row .meta,.small{color:#82765f}
+.notice{
+  background:#f7f1df;
+  border:1px solid #e7d9b4;
+  color:#665638;
+}
+.notice.danger,.danger{background:#fbefeb;color:#87443d;border-color:#e4c1b8}
+.notice.success,.success{background:#eff4e9;color:#526b4c;border-color:#cedbc3}
+.pill{background:#eee3c5;color:#745a27;border:1px solid #dfcf9e}
+.modal{background:rgba(64,49,26,.58);backdrop-filter:blur(3px)}
+.modalbox{
+  background:linear-gradient(160deg,#fffefa,#f8f1df);
+  border:2px solid #b89545;
+  border-radius:13px;
+  box-shadow:0 16px 48px rgba(42,32,15,.25),inset 0 0 0 4px rgba(184,149,69,.08);
+}
+.modalbox h3{color:#6b542b}
+footer{color:#887957}
+.creator{color:#98783b}
+.tabs{border-bottom:1px solid #e7dcc1;padding-bottom:7px}
+@media(max-width:420px){
+  header:before,header:after{font-size:18px}
+  h1{font-size:22px}
+}
+
+
+/* تم سلطنتی سه‌بعدی؛ سفید و طلایی با رنگ‌های مکمل کلاسیک */
+:root{
+ --royal-navy:#172744; --royal-navy2:#263d60;
+ --royal-red:#8e2635; --royal-red2:#b13c4b;
+ --royal-green:#1e513c; --royal-green2:#347052;
+ --royal-olive:#62643a; --royal-olive2:#81804d;
+ --royal-gold:#b18a36; --royal-gold2:#e1c779;
+}
+body{
+ background:
+  radial-gradient(ellipse at 50% -10%,rgba(255,255,255,.98),transparent 58%),
+  repeating-linear-gradient(135deg,rgba(177,138,54,.025) 0 2px,transparent 2px 7px),
+  linear-gradient(145deg,#eee8d8 0%,#fffefa 42%,#eee6d4 100%);
+ background-attachment:fixed;
+ color:#283247;
+}
+header{
+ background:linear-gradient(145deg,#fff 0%,#fffdf7 48%,#eee4c9 100%);
+ border:1px solid #c9aa60;
+ box-shadow:0 12px 28px rgba(32,40,54,.13),inset 0 2px 0 #fff,inset 0 0 0 3px rgba(177,138,54,.12);
+}
+h1{color:var(--royal-navy);text-shadow:0 1px 0 #fff,0 2px 3px rgba(23,39,68,.16)}
+.sub{color:#8a6926}
+.panel{
+ background:linear-gradient(150deg,#fff 0%,#fffefa 55%,#f4eedf 100%);
+ border:1px solid #d5c18b;
+ box-shadow:0 7px 18px rgba(27,39,59,.09),0 2px 4px rgba(27,39,59,.05),inset 0 1px 0 #fff;
+}
+h2{color:var(--royal-navy);border-bottom:2px solid #c4a24e}
+.btn{
+ position:relative;overflow:hidden;
+ background:linear-gradient(180deg,#f0d995 0%,#c6a34e 48%,#9c762b 100%);
+ border:1px solid #98732c;border-bottom:3px solid #806020;
+ border-radius:9px;color:#fffdf5;
+ text-shadow:0 1px 1px rgba(55,40,12,.45);
+ box-shadow:0 4px 8px rgba(36,39,47,.18),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 3px rgba(75,48,9,.16);
+ transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+.btn:before{
+ content:"";position:absolute;inset:1px 1px 52%;border-radius:7px;
+ background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0));
+ pointer-events:none;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 7px 12px rgba(36,39,47,.2),inset 0 1px 0 rgba(255,255,255,.65)}
+.btn:active{transform:translateY(1px);border-bottom-width:1px;box-shadow:0 2px 4px rgba(36,39,47,.18),inset 0 2px 4px rgba(30,25,15,.2)}
+.btn.dark{
+ background:linear-gradient(180deg,#405879 0%,#233957 52%,#14253f 100%);
+ border-color:#172943;border-bottom-color:#0d1b30;
+}
+.btn.red{
+ background:linear-gradient(180deg,#c45b67 0%,#9a3040 55%,#76202e 100%);
+ border-color:#792431;border-bottom-color:#5c1722;
+}
+.btn.green{
+ background:linear-gradient(180deg,#4f8a6c 0%,#286044 55%,#19452f 100%);
+ border-color:#1d5038;border-bottom-color:#123522;
+}
+.btn.gray{
+ background:linear-gradient(180deg,#96956b 0%,#747447 55%,#55572f 100%);
+ border-color:#56582f;border-bottom-color:#414222;
+}
+.btn:disabled{filter:grayscale(.35);transform:none}
+.stat{
+ background:linear-gradient(145deg,#fff 0%,#f9f4e7 100%);
+ border:1px solid #e1d3ae;border-right:4px solid #b18a36;
+ box-shadow:0 3px 8px rgba(30,42,58,.07),inset 0 1px 0 #fff;
+ color:#29364c;
+}
+.stat b{color:var(--royal-navy)}
+.item{
+ background:linear-gradient(145deg,#fff 0%,#f6f0df 100%);
+ border:1px solid #d6c28e;
+ box-shadow:0 3px 7px rgba(31,40,52,.07),inset 0 1px 0 #fff;
+ transition:transform .15s ease,box-shadow .15s ease;
+}
+.item:hover{transform:translateY(-2px);box-shadow:0 6px 12px rgba(31,40,52,.13)}
+.item.owned{background:linear-gradient(145deg,#f4f8ef,#e1eadb);border-color:#718b61}
+.price{color:var(--royal-red)}
+.row{background:linear-gradient(100deg,rgba(255,255,255,.95),rgba(247,242,229,.9));border-color:#e1d6ba;box-shadow:0 2px 5px rgba(30,40,55,.04)}
+.pill{background:linear-gradient(180deg,#f8edc9,#e9d8a8);border:1px solid #d2b66e;color:#66501f}
+input,select,textarea{box-shadow:inset 0 2px 4px rgba(25,35,50,.055),0 1px 0 #fff}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(177,138,54,.24);box-shadow:0 0 0 3px rgba(177,138,54,.08),inset 0 2px 4px rgba(25,35,50,.05)}
+.modalbox{box-shadow:0 22px 60px rgba(15,27,45,.35),inset 0 0 0 4px rgba(177,138,54,.1)}
+.tabs .btn{min-height:40px}
+footer{color:#6e644e;text-shadow:0 1px 0 #fff}
+.creator{color:#8b6928;text-shadow:0 1px 0 #fff}
+@media(min-width:1000px){
+ .app{max-width:900px}
+ .panel{border-radius:16px;padding:17px;margin:15px 0}
+ .btn{padding:11px 15px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .btn,.item{transition:none}
+}
+
+
+/* صفحه‌بندی سلطنتی و سبک‌سازی نمایش */
+.page-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 14px}
+.page-nav .btn{min-width:0;padding:10px 4px;font-size:11px}
+.page-nav .btn.active{outline:2px solid #b89545;outline-offset:2px;filter:brightness(1.06)}
+.game-page{display:none}.game-page.active{display:block}
+.pager{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pager .btn{min-width:76px}.pager .small{min-width:90px;text-align:center}
+@media(max-width:420px){.page-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.page-nav .btn{font-size:10px}}
+
+.map-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;margin:8px 0;color:#5b5140}
+.map-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:5px;vertical-align:middle}
+.map-frame{border:1px solid #cbb77f;border-radius:14px;overflow:hidden;background:#e6f0f3}
+.map-frame svg{display:block;width:100%;height:auto}
+.map-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>👑 امپراتوری ویکتور Pro-Lite</h1><div class="sub">نسخه ۸.۰ | مدیریت، اقتصاد، دیپلماسی و جهان</div></header>
+
+<section class="panel" id="loginPanel">
+<h2>🔑 ورود به امپراتوری</h2>
+<input id="nameInput" maxlength="24" placeholder="نام بازیکن">
+<select id="roleSelect"><option value="">انتخاب مقام</option>
+<option value="امپراتور">امپراتور</option>
+<option value="ملکه">ملکه</option>
+<option value="ولیعهد اعظم اول">ولیعهد اعظم اول</option>
+<option value="ولیعهد اعظم دوم">ولیعهد اعظم دوم</option>
+<option value="ملکه مادر وزیران">ملکه مادر وزیران</option>
+<option value="صدراعظم">صدراعظم</option>
+<option value="وزیر اعظم">وزیر اعظم</option>
+<option value="مشاوران عالی و اشراف درباری">مشاوران عالی و اشراف درباری</option>
+<option value="رئیس دیوان سلطنتی">رئیس دیوان سلطنتی</option>
+<option value="خزانه‌دار کل امپراتوری">خزانه‌دار کل امپراتوری</option>
+<option value="فرمانده کل نیروهای مسلح">فرمانده کل نیروهای مسلح</option>
+<option value="استاندار کل">استاندار کل</option>
+<option value="فرمانده گارد سلطنتی">فرمانده گارد سلطنتی</option>
+<option value="فرمانده نیروی دریایی">فرمانده نیروی دریایی</option>
+<option value="فرماندهان سپاه و مرزها">فرماندهان سپاه و مرزها</option>
+<option value="رئیس دادگستری">رئیس دادگستری</option>
+<option value="رئیس سازمان اطلاعات و جاسوسی">رئیس سازمان اطلاعات و جاسوسی</option>
+<option value="بازرس کل نظارت امپراتوری">بازرس کل نظارت امپراتوری</option>
+<option value="رئیس تشریفات سلطنتی">رئیس تشریفات سلطنتی</option>
+<option value="ندیم و مشاور خصوصی امپراتور">ندیم و مشاور خصوصی امپراتور</option>
+<option value="دبیران و منشیان دیوان">دبیران و منشیان دیوان</option>
+<option value="ارباب بزرگ">ارباب بزرگ</option>
+<option value="ارباب">ارباب</option>
+<option value="اشراف‌زاده">اشراف‌زاده</option>
+<option value="سرباز">سرباز</option>
+<option value="شهروند عادی">شهروند عادی</option></select>
+<button class="btn" style="width:100%" onclick="login()">ورود 👑</button>
+<button class="btn dark" style="width:100%" onclick="showHelp()">راهنمای بازی</button>
+</section>
+
+<main id="game" class="hidden">
+<section class="panel">
+<h2>👤 حساب بازیکن</h2><div class="row"><span id="identity">—</span><span class="pill">PRO 7.5</span></div>
+<div class="grid"><button class="btn dark" onclick="logout()">خروج</button><button class="btn red" onclick="resetGame()">شروع دوباره (پاک‌سازی کامل)</button></div>
+</section>
+<section class="panel">
+<h2>📊 وضعیت امپراتوری</h2>
+<div class="statgrid">
+<div class="stat">🪙 داریک <b id="gold">—</b></div><div class="stat">🪖 سپاه <b id="army">—</b></div>
+<div class="stat">🌾 آذوقه <b id="food">—</b></div><div class="stat">😊 رضایت <b id="sat">—</b></div>
+<div class="stat">👥 جمعیت <b id="pop">—</b></div><div class="stat">🏅 رتبه <b id="rank">—</b></div>
+<div class="stat">📈 تورم <b id="inflation">—</b></div><div class="stat">🧾 مالیات <b id="taxRate">—</b></div>
+<div class="stat">🏛️ ثبات <b id="stability">—</b></div><div class="stat">🏗️ شهرها <b id="cityCount">—</b></div>
+</div><div id="alerts"></div>
+</section>
+<section class="panel"><h2>📜 فرمان‌های سریع</h2>
+<div class="grid"><button class="btn" onclick="collectTax()">دریافت مالیات</button><button class="btn" onclick="recruit()">استخدام نیروی خدماتی</button><button class="btn" onclick="farm()">تولید آذوقه</button><button class="btn" onclick="holdFestival()">جشن مردمی</button><button class="btn" onclick="donate()">کمک عمومی</button><button class="btn dark" onclick="rest()">استراحت دولت</button></div>
+<div class="notice" id="message">به امپراتوری خوش آمدید.</div></section>
+
+<section class="panel"><h2>🏙️ شهرها و زیرساخت</h2><div class="row"><span>مساحت کل</span><b id="area">۲۰۰۰ مترمربع</b></div>
+<select id="citySelect"></select><button class="btn" onclick="buildCity()">ساخت شهر — ۴۰٬۰۰۰ داریک</button><div id="cities"></div>
+<h2 style="margin-top:16px">🏗️ زیرساخت‌ها</h2><div class="grid3" id="infraList"></div></section>
+
+
+<section class="panel" id="empireMapPanel"><h2>🗺️ نقشه کشور و گستره تاریخی</h2>
+<div class="small">نمای شماتیک قاره آسیا؛ هاله آبی گستره تقریبی امپراتوری هخامنشی را مشخص می‌کند. نشان‌های زرشکی شهرهایی را نشان می‌دهند که در بازی ساخته/خریداری شده‌اند.</div>
+<div class="map-legend"><span><i style="background:#4a9bd1"></i> گستره تاریخی هخامنشیان</span><span><i style="background:#7b1738"></i> شهرهای خریداری‌شده در بازی</span></div>
+<div class="map-frame">
+<svg id="asiaEmpireMap" viewBox="0 0 900 540" role="img" aria-label="نقشه شماتیک آسیا و گستره تاریخی هخامنشیان">
+ <defs>
+  <filter id="blueGlow"><feGaussianBlur stdDeviation="11" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf6fa"/><stop offset="1" stop-color="#d9e9ef"/></linearGradient>
+  <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8f1df"/><stop offset="1" stop-color="#e4d8bd"/></linearGradient>
+ </defs>
+ <rect width="900" height="540" rx="18" fill="url(#sea)"/>
+ <g fill="url(#land)" stroke="#b6a783" stroke-width="2">
+  <path d="M75 92 L130 55 206 66 251 35 320 58 365 36 438 55 490 31 550 52 610 43 675 76 748 68 823 115 855 174 824 225 780 243 759 290 714 310 685 355 641 360 617 405 573 417 550 466 508 478 472 447 438 457 409 423 370 425 339 396 303 388 280 353 246 344 230 312 191 297 178 262 143 246 123 205 87 180 Z"/>
+  <path d="M220 310 L260 300 295 320 312 360 300 405 278 441 255 430 241 390 218 362 Z"/>
+  <path d="M310 400 L350 405 378 435 362 474 332 481 309 454 Z"/>
+  <path d="M525 420 L560 414 590 438 580 474 545 481 520 458 Z"/>
+  <path d="M70 245 L118 232 150 253 147 288 112 301 82 281 Z"/>
+ </g>
+ <path d="M185 202 L218 164 274 143 326 152 362 180 410 177 446 205 478 234 470 277 440 300 419 335 375 352 331 337 291 315 256 297 220 267 190 239 Z"
+ fill="none" stroke="#3296d2" stroke-width="27" opacity=".30" filter="url(#blueGlow)" stroke-linejoin="round"/>
+ <path d="M185 202 L218 164 274 143 326 152 362 180 410 177 446 205 478 234 470 277 440 300 419 335 375 352 331 337 291 315 256 297 220 267 190 239 Z"
+ fill="#5ba7d5" fill-opacity=".12" stroke="#2687c4" stroke-width="5" stroke-linejoin="round"/>
+ <g fill="#7b1738" stroke="#fff" stroke-width="3" id="purchasedCityPins"></g>
+ <g font-family="Tahoma, sans-serif" font-size="17" fill="#56606a" opacity=".9">
+  <text x="550" y="125">آسیای شرقی</text><text x="400" y="95">آسیای مرکزی</text><text x="265" y="390">شبه‌قاره هند</text><text x="120" y="180">آسیای غربی</text>
+ </g>
+ <text x="28" y="510" font-family="Tahoma" font-size="12" fill="#61717b">نمای شماتیک آموزشی، نه نقشه مرزبندی سیاسی دقیق</text>
+</svg></div>
+<div class="map-stats"><div class="stat">🌏 گستره قاره آسیا <b>حدود ۴۴٫۶ میلیون کیلومترمربع</b></div><div class="stat">🏛️ استان‌ها/شهرهای خریداری‌شده <b id="mapPurchasedCount">۰</b></div></div>
+<div id="mapPurchasedList" class="notice">هنوز شهری خریداری نشده است.</div>
+</section>
+
+<section class="panel"><h2>🏭 صنایع و انبار</h2><div class="grid3" id="factoryList"></div><div class="notice" id="stock">انبار خالی است.</div><button class="btn green" onclick="sellProducts()">فروش محصولات انبار</button></section>
+<section class="panel"><h2>🏪 مغازه‌ها</h2><div class="grid3" id="shopList"></div></section>
+<section class="panel"><h2>🔬 فناوری‌ها</h2><div class="grid3" id="techList"></div></section>
+<section class="panel"><h2>🧰 تجهیزات بازی</h2><div class="small">اقلام این بخش تجهیزات و امتیازهای کاملاً انتزاعی درون بازی هستند.</div><div class="grid3" id="equipmentList"></div><div class="notice" id="equipmentSummary"></div></section>
+
+<section class="panel"><h2>🌍 کشورهای جهان</h2>
+<input id="countrySearch" placeholder="جست‌وجوی کشور..." oninput="countryPage=0;renderCountries()">
+<div class="tabs"><button class="btn dark" onclick="setCountryFilter('all')">همه کشورها</button><button class="btn dark" onclick="setCountryFilter('sanctioned')">تحریم‌شده‌ها</button><button class="btn dark" onclick="setCountryFilter('allies')">متحدان</button></div>
+<div id="countryList"></div>
+<h2 style="margin-top:15px">🚫 فهرست تحریم‌های من</h2><div id="sanctionList" class="notice">هنوز کشوری تحریم نشده است.</div>
+</section>
+
+<section class="panel"><h2>🕊️ دیپلماسی</h2>
+<div class="notice">تصمیم‌های دولت روی رضایت، ثبات، اقتصاد و اعتماد عمومی اثر می‌گذارند.</div>
+<h2 style="margin-top:14px">🗣️ صحبت با مردم — ۲۰ تصمیم</h2><div id="peopleOptions"></div>
+<h2 style="margin-top:14px">☢️ برنامه هسته‌ای داستانی</h2>
+<div class="small">این شاخص فقط یک متغیر داستانی در بازی است و هیچ فرایند فنی یا دستورالعمل واقعی را شبیه‌سازی نمی‌کند.</div>
+<div class="row"><span>سطح اعلام‌شده</span><b id="enrichValue">۰٪</b></div>
+<div class="grid"><button class="btn" onclick="setEnrichment(30)">۳۰٪</button><button class="btn" onclick="setEnrichment(60)">۶۰٪</button><button class="btn" onclick="setEnrichment(90)">۹۰٪</button><button class="btn red" onclick="setEnrichment(100)">۱۰۰٪</button></div>
+<div id="enrichAlert" class="notice">وضعیت عادی.</div>
+</section>
+
+<section class="panel"><h2>🛰️ فهرست تجهیزات راهبردی بازی</h2>
+<div class="small">به‌جای مشخصات واقعی موشک‌ها، برد و قیمت عملیاتی سلاح‌های واقعی، این فهرست از نام‌ها و مقادیر خیالی و غیرقابل‌استفاده در دنیای واقعی بهره می‌برد.</div>
+<div id="missileList"></div><div class="notice" id="missileTotal">تا این لحظه ۰ واحد خریداری شده است.</div></section>
+
+<section class="panel"><h2>🏆 دستاوردها و مأموریت‌ها</h2><div id="achievementList"></div></section>
+<section class="panel"><h2>🏅 رتبه‌بندی جهان</h2><div id="ranking"></div></section>
+<section class="panel"><h2>🏛️ امکانات پایداری</h2>
+<div class="row"><span>دین رسمی نمایشی</span><select id="religionSelect" onchange="changeReligion()" style="width:auto"><option>شیعه</option><option>مسیحی</option><option>یهودی</option><option>بی‌دین</option></select></div>
+<div class="row"><span>ازدواج‌های ثبت‌شده: <b id="marriages">۰</b></span><button class="btn" onclick="marry()">ثبت ازدواج — ۵۰۰ داریک</button></div>
+<div class="row"><span>فرزندان: <b id="children">۰</b></span><button class="btn" onclick="haveChild()">افزودن فرزند — ۱۰۰ داریک</button></div>
+<div class="row"><span>تنگه هرمز</span><b id="straitStatus">باز</b></div><div class="row"><span>درآمد نمایشی تنگه</span><b id="straitIncome">۰</b></div><button class="btn dark" onclick="toggleStrait()">تغییر وضعیت تنگه</button>
+</section>
+<section class="panel"><h2>📢 بیانیه رسمی</h2><textarea id="statementInput" placeholder="متن بیانیه..."></textarea><button class="btn" onclick="saveStatement()">ثبت بیانیه</button><div id="statementDisplay" class="notice"></div></section>
+<section class="panel"><h2>💾 ذخیره و انتقال</h2><div class="grid"><button class="btn" onclick="exportSave()">ساخت کد ذخیره</button><button class="btn dark" onclick="importSave()">بازیابی کد</button></div><textarea id="saveCode" placeholder="کد ذخیره اینجا نمایش داده می‌شود یا کد قبلی را اینجا وارد کنید..."></textarea><div class="grid"><button class="btn green" onclick="copySave()">کپی کد</button><button class="btn" onclick="downloadSave()">دانلود فایل ذخیره</button></div></section>
+</main>
+<footer>امپراتوری ویکتور Pro-Lite — ذخیره‌سازی محلی روی همین دستگاه<br><br><span class="creator">سازنده: آقای محمدعلی مرادی</span></footer>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modalbox"><h3 id="modalTitle"></h3><div id="modalBody"></div><button class="btn dark" style="width:100%;margin-top:10px" onclick="closeModal()">بستن</button></div></div>
+
+<script>
+'use strict';
+const VERSION='victor-pro-lite-8.0';
+const PREVIOUS_VERSION='victor-7.5';
+const OLD_VERSION='toofan-plus-6.0';
+const SEASON_RESET_KEY='victor-pro-lite-8.0-season-reset-1';
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.floor(Number(n)||0).toLocaleString('fa-IR');
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+const defaults=()=>({version:VERSION,gold:15000000,army:50,food:50,satisfaction:70,population:5000,playerName:'',playerRole:'',countries:[],sanctions:[],allies:[],statement:'',infra:{},factories:{},shops:{},techs:{},equipment:{},cities:[],stock:{},taxRate:10,inflation:0,stability:100,enrichment:100,usThreatShown:false,counterAttackPending:false,missiles:{},achievements:[],decisions:[],religion:'شیعه',marriages:0,children:0,straitOpen:true,straitIncome:0,createdAt:Date.now(),lastIncome:Date.now()});
+let S=defaults(),countryFilter='all',timer=null,selectedAttack=null;
+let countryPage=0,achievementPage=0,currentGamePage=0;
+function initGamePages(){const main=$('game');const sections=Array.from(main.children).filter(x=>x.tagName==='SECTION');const groups=[['👑 اصلی',3],['🏗️ توسعه',5],['🌍 جهان',3],['🏆 افتخارات',2],['⚙️ مدیریت',3]];const nav=document.createElement('div');nav.className='page-nav';nav.id='gamePageNav';main.insertBefore(nav,sections[0]);let at=0;groups.forEach((g,index)=>{const page=document.createElement('div');page.className='game-page'+(index===0?' active':'');page.dataset.page=String(index);for(let n=0;n<g[1]&&at<sections.length;n++,at++)page.appendChild(sections[at]);main.appendChild(page);const b=document.createElement('button');b.className='btn dark'+(index===0?' active':'');b.type='button';b.textContent=g[0];b.onclick=()=>showGamePage(index);nav.appendChild(b);});}
+function showGamePage(index){currentGamePage=index;document.querySelectorAll('.game-page').forEach((p,i)=>p.classList.toggle('active',i===index));document.querySelectorAll('#gamePageNav button').forEach((b,i)=>b.classList.toggle('active',i===index));window.scrollTo({top:0,behavior:'smooth'});}
+const infraDefs={clinic:['🩺','درمانگاه',800000,6],fire:['🚒','ایستگاه آتش‌نشانی',900000,5],housing:['🏘️','مسکن شهری',1800000,7],road:['🛣️','جاده',1000000,3],rail:['🚆','راه‌آهن',1000000,4],airport:['✈️','فرودگاه',1000000,5],port:['⚓','بندر',1000000,5],hospital:['🏥','بیمارستان',1000000,7],school:['🏫','مدرسه',1000000,6],power:['⚡','نیروگاه',1000000,5],water:['💧','تصفیه‌خانه',1000000,5],park:['🌳','پارک شهری',700000,8],university:['🎓','دانشگاه',2000000,8],metro:['🚇','مترو',2500000,9],library:['📚','کتابخانه',600000,4]};
+const factoryDefs={paper:['📄','کارخانه کاغذ',2200000,'کاغذ',5],glass:['🪟','کارخانه شیشه',2800000,'شیشه',4],farm:['🌾','مزرعه مکانیزه',1500000,'غذا',8],textile:['🧵','نساجی',2500000,'پارچه',5],steel:['🔩','کارخانه فولاد',5000000,'فولاد',4],food:['🥫','صنایع غذایی',3000000,'محصول غذایی',7],electronics:['💻','الکترونیک',5000000,'قطعات',3],solar:['☀️','انرژی خورشیدی',4000000,'انرژی',6],cement:['🧱','سیمان',3500000,'سیمان',5],medicine:['💊','داروسازی',4000000,'دارو',4]};
+const shopDefs={grocery:['🏪','بقالی',1000000,250],market:['🛒','سوپرمارکت',1800000,450],mall:['🏬','مرکز خرید',5000000,1200],cafe:['☕','کافه',900000,220],restaurant:['🍽️','رستوران',1600000,500],pharmacy:['💊','داروخانه',2000000,400]};
+const techDefs={rocketry:['🚀','فناوری موشکی',1500000],maritime:['⚓','فناوری دریایی',1500000],nuclear:['☢️','فناوری هسته‌ای',1500000],robotics:['🤖','رباتیک',1500000],biotech:['🧫','زیست‌فناوری',1500000],education:['🎓','آموزش',1500000],medicine:['🧬','پزشکی',1500000],industry:['🏭','صنعت',1500000],agriculture:['🌱','کشاورزی',1500000],transport:['🚄','حمل‌ونقل',1500000],energy:['🔋','انرژی پاک',1500000],commerce:['💱','تجارت',1500000],digital:['💻','خدمات دیجیتال',1500000],weather:['🌦️','هواشناسی',1500000]};
+const equipmentDefs={guards:['🛡️','گارد امداد',1200,5],rescue:['🚑','ناوگان امداد',2500,12],logistics:['🚚','ناوگان پشتیبانی',4000,18],coast:['🚤','ناوگان گشت دریایی',6000,25],ship:['🚢','ناو داستانی',250000,0],airRescue:['🚁','بالگرد امداد',7000,30],radar:['📡','سامانه هشدار',8000,35],shelter:['🏢','پناهگاه شهری',5000,20],cyber:['🔐','مرکز امنیت دیجیتال',9000,40]};
+const fictionalMissiles=[['آذرخش','برد بازی: ۱۰۰ امتیاز',12000],['سیمرغ','برد بازی: ۱۸۰ امتیاز',18000],['فروغ','برد بازی: ۲۴۰ امتیاز',24000],['سپهر','برد بازی: ۳۲۰ امتیاز',32000],['البرز','برد بازی: ۴۰۰ امتیاز',40000],['کاوه','برد بازی: ۵۰۰ امتیاز',50000]];
+const countryNames=`افغانستان|آلبانی|الجزایر|آندورا|آنگولا|آنتیگوا و باربودا|آرژانتین|ارمنستان|استرالیا|اتریش|آذربایجان|باهاما|بحرین|بنگلادش|باربادوس|بلاروس|بلژیک|بلیز|بنین|بوتان|بولیوی|بوسنی و هرزگوین|بوتسوانا|برزیل|برونئی|بلغارستان|بورکینافاسو|بوروندی|کیپ‌ورد|کامبوج|کامرون|کانادا|جمهوری آفریقای مرکزی|چاد|شیلی|چین|کلمبیا|کومور|کنگو|کاستاریکا|ساحل عاج|کرواسی|کوبا|قبرس|چک|دانمارک|جیبوتی|دومینیکا|جمهوری دومینیکن|اکوادور|مصر|السالوادور|گینه استوایی|اریتره|استونی|اسواتینی|اتیوپی|فیجی|فنلاند|فرانسه|گابن|گامبیا|گرجستان|آلمان|غنا|یونان|گرنادا|گواتمالا|گینه|گینه بیسائو|گویان|هائیتی|هندوراس|مجارستان|ایسلند|هند|اندونزی|ایران|عراق|ایرلند|اسرائیل|ایتالیا|جامائیکا|ژاپن|اردن|قزاقستان|کنیا|کیریباتی|کره شمالی|کره جنوبی|کویت|قرقیزستان|لائوس|لتونی|لبنان|لسوتو|لیبریا|لیبی|لیختن‌اشتاین|لیتوانی|لوکزامبورگ|ماداگاسکار|مالاوی|مالزی|مالدیو|مالی|مالت|جزایر مارشال|موریتانی|موریس|مکزیک|میکرونزی|مولداوی|موناکو|مغولستان|مونته‌نگرو|مراکش|موزامبیک|میانمار|نامیبیا|نائورو|نپال|هلند|نیوزیلند|نیکاراگوئه|نیجر|نیجریه|مقدونیه شمالی|نروژ|عمان|پاکستان|پالائو|فلسطین|پاناما|پاپوآ گینه نو|پاراگوئه|پرو|فیلیپین|لهستان|پرتغال|قطر|رومانی|روسیه|رواندا|سنت کیتس و نویس|سنت لوسیا|سنت وینسنت و گرنادین‌ها|ساموآ|سان مارینو|سائوتومه و پرنسیپ|عربستان سعودی|سنگال|صربستان|سیشل|سیرالئون|سنگاپور|اسلواکی|اسلوونی|جزایر سلیمان|سومالی|آفریقای جنوبی|سودان جنوبی|اسپانیا|سری‌لانکا|سودان|سورینام|سوئد|سوئیس|سوریه|تاجیکستان|تانزانیا|تایلند|تیمور شرقی|توگو|تونگا|ترینیداد و توباگو|تونس|ترکیه|ترکمنستان|تووالو|اوگاندا|اوکراین|امارات متحده عربی|بریتانیا|ایالات متحده آمریکا|اروگوئه|ازبکستان|وانواتو|واتیکان|ونزوئلا|ویتنام|یمن|زامبیا|زیمبابوه`.split('|');
+const countries=countryNames.map((name,i)=>({name,power:45000+((i*7919+13000)%55000)}));
+const positive=[
+['افتتاح پارک محلی',8,1,-1],['ساخت درمانگاه',9,2,0],['افزایش کیفیت مدارس',8,2,0],['یارانه آذوقه',10,-2,1],['بهسازی جاده‌ها',5,1,-1],['توسعه حمل‌ونقل عمومی',7,1,-1],['ساخت کتابخانه',5,1,0],['جشنواره فرهنگی',6,0,-1],['پاک‌سازی محیط‌زیست',7,1,-1],['کمک به خانواده‌های نیازمند',9,-2,0],['ساخت زمین ورزشی',6,1,-1],['افزایش دسترسی به آب سالم',10,2,-1],['حمایت از کسب‌وکارهای کوچک',7,2,-1]];
+const pressure=[
+['افزایش مالیات عمومی',-8,5,4],['کاهش یارانه‌ها',-10,4,3],['افزایش عوارض شهری',-6,3,3],['کاهش بودجه تفریحی',-5,2,2],['افزایش هزینه خدمات',-9,4,4],['تعویق پروژه‌های شهری',-7,1,3],['کاهش کمک‌های دولتی',-8,3,2]];
+const achievements=[
+['شروع باشکوه','برای نخستین بار وارد بازی شو.'],['خزانه‌دار کوچک','دارایی را به ۱۰ میلیون داریک برسان.'],['ثروتمند','دارایی را به ۱۰۰ میلیون داریک برسان.'],['شهرساز','سه شهر بساز.'],['کلان‌شهرساز','ده شهر بساز.'],['زیرساخت‌گذار','پنج زیرساخت بساز.'],['پیشرفت صنعتی','سه کارخانه بساز.'],['بازار پررونق','سه مغازه بساز.'],['دانش‌دوست','سه فناوری بخر.'],['دیپلمات','با سه کشور رابطه دوستانه برقرار کن.'],['تحریم‌گر','سه کشور را تحریم کن.'],['صدای مردم','پنج تصمیم مثبت اجرا کن.'],['رفاه عمومی','رضایت را به ۹۰ برسان.'],['جمعیت پویا','جمعیت را به ۱۰۰۰۰ برسان.'],['تولیدکننده','۱۰۰ واحد محصول تولید کن.'],['فروشنده','محصولات انبار را بفروش.'],['فرمانروای باثبات','ثبات را به ۹۵ برسان.'],['اصلاح‌گر مالیاتی','نرخ مالیات را تغییر بده.'],['پژوهشگر','همه فناوری‌ها را بخر.'],['توسعه پایدار','همه زیرساخت‌ها را بساز.'],['کارآفرین','همه مغازه‌ها را بساز.'],['صنعت‌گر','همه کارخانه‌ها را بساز.'],['جهان‌شناس','فهرست کشورها را مرور کن.'],['بیانیه‌نویس','یک بیانیه ثبت کن.'],['دیپلماسی فعال','پنج رابطه دوستانه بساز.'],['اقتصاد مقاوم','تورم را زیر ۵ نگه دار.'],['جامعه شاد','سه جشن برگزار کن.'],['بخشنده','سه کمک عمومی انجام بده.'],['آماده‌باش','یک مرکز هشدار بساز.'],['توسعه انرژی','دو مرکز انرژی بساز.'],['آموزش همگانی','مدرسه و دانشگاه بساز.'],['سلامت همگانی','درمانگاه و بیمارستان بساز.'],['حامی محیط‌زیست','سه پارک بساز.'],['ناوگان امداد','سه واحد امدادی بخر.'],['زیرساخت دیجیتال','مرکز امنیت دیجیتال بخر.'],['تولید غذا','مزرعه مکانیزه بساز.'],['صنایع غذایی','کارخانه صنایع غذایی بساز.'],['بازرگان','محصولات را پنج بار بفروش.'],['رشد اقتصادی','درآمد مغازه‌ها به ۵۰۰۰ برسد.'],['مدیر مردم‌دار','رضایت را بالای ۹۵ نگه دار.'],['حاکم صبور','ده دقیقه بازی کن.'],['دولت پاسخگو','ده تصمیم دیپلماسی اجرا کن.'],['صلح‌طلب','با ده کشور رابطه دوستانه بساز.'],['میانجی','یک بحران دیپلماتیک را مدیریت کن.'],['شهروندمدار','همه تصمیم‌های مثبت را اجرا کن.'],['مدیر بودجه','خزانه را بالای ۵۰ میلیون نگه دار.'],['پیشگام فناوری','پنج فناوری بخر.'],['شبکه حمل‌ونقل','جاده، راه‌آهن و مترو بساز.'],['مدیر بحران','پس از هشدار ثبات را حفظ کن.'],['امپراتوری پلاس','به ۵۰ دستاورد دست پیدا کن.']];
+function save(){try{localStorage.setItem(VERSION,JSON.stringify(S));}catch(e){setMessage('ذخیره‌سازی مرورگر در دسترس نیست.');}}
+function load(){
+ // بارگذاری امن: هیچ ذخیره‌ای به‌صورت خودکار پاک یا بازنشانی نمی‌شود.
+ let currentRaw=localStorage.getItem(VERSION),previousRaw=localStorage.getItem(PREVIOUS_VERSION),legacyRaw=localStorage.getItem(OLD_VERSION),raw=currentRaw||previousRaw||legacyRaw;if(raw){try{let oldData=JSON.parse(raw);S={...defaults(),...oldData,version:VERSION};if(!Number.isFinite(oldData.gold))S.gold=15000000;if(!currentRaw)S.enrichment=100;save();return;}catch(e){}}
+ // انتقال امن و محدود داده‌های ذخیره قدیمی، بدون پاک کردن کل حافظه مرورگر
+ try{let old=JSON.parse(localStorage.getItem('toofanMinisterSave')||'null');if(old){S={...S,gold:old.gold??S.gold,army:old.army??S.army,food:old.food??S.food,satisfaction:old.satisfaction??S.satisfaction,playerName:old.playerName||'',playerRole:old.playerRole||'',countries:Array.isArray(old.countries)?old.countries:[],statement:old.statement||'',infra:old.infra||{},factories:old.factories||{},shops:old.shops||{},techs:old.techs||{},cities:old.cities||[],population:old.population??S.population,inflation:old.inflation??0,stability:old.stability??100};save();}}catch(e){}
+}
+function setMessage(t){$('message').textContent=t;}
+function spend(cost){cost=Math.ceil(cost);if(S.gold<cost){setMessage('❌ داریک کافی نیست. هزینه لازم: '+fmt(cost));return false;}S.gold-=cost;return true;}
+function login(){let n=$('nameInput').value.trim(),r=$('roleSelect').value;if(!n||!r){alert('نام و مقام را انتخاب کن.');return;}S.playerName=n;S.playerRole=r;save();showGame();}
+function showGame(){$('loginPanel').classList.add('hidden');$('game').classList.remove('hidden');$('identity').textContent=S.playerName+' — '+S.playerRole;renderAll();if(S.enrichment>=100)showUSThreat();if(timer)clearInterval(timer);timer=setInterval(tick,60000);}
+function logout(){save();if(timer)clearInterval(timer);$('game').classList.add('hidden');$('loginPanel').classList.remove('hidden');}
+function resetGame(){
+ if(!confirm('هشدار: با شروع دوباره، تمام پیشرفت‌ها و ذخیره‌های این بازی روی همین مرورگر برای همیشه پاک می‌شود و بازی از صفر آغاز خواهد شد. مطمئنی؟'))return;
+ if(timer)clearInterval(timer);
+ try{
+  localStorage.removeItem(VERSION);
+  localStorage.removeItem(PREVIOUS_VERSION);
+  localStorage.removeItem('toofan-pro-7.0');
+  localStorage.removeItem(OLD_VERSION);
+  localStorage.removeItem('toofanMinisterSave');
+  localStorage.removeItem('toofan-pro-7.0-season-reset-1');
+  localStorage.removeItem(SEASON_RESET_KEY);
+ }catch(e){}
+ S=defaults();
+ $('game').classList.add('hidden');
+ $('loginPanel').classList.remove('hidden');
+ $('nameInput').value='';
+ $('roleSelect').value='';
+ countryPage=0;achievementPage=0;currentGamePage=0;
+ alert('بازی از صفر شروع شد. ذخیره قبلی این بازی پاک شد.');
+}
+function showHelp(){openModal('راهنمای بازی','با ساخت شهر، زیرساخت، کارخانه و مغازه امپراتوری را توسعه بده. خریدها با بررسی موجودی انجام می‌شوند و هر تغییر به‌صورت خودکار ذخیره می‌شود. بخش دیپلماسی، تحریم و مأموریت‌ها نیز روی وضعیت کشور اثر می‌گذارند.');}
+function openModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').classList.remove('hidden');}
+function closeModal(){$('modal').classList.add('hidden');}
+function tick(){if(!S.playerName)return;S.gold+=500000;let shopIncome=Object.entries(S.shops).reduce((a,[k,v])=>a+(v?shopDefs[k][3]:0),0);S.gold+=shopIncome;for(let [k,v] of Object.entries(S.factories)){if(v){let d=factoryDefs[k];S.stock[d[3]]=(S.stock[d[3]]||0)+d[4];}}S.inflation=clamp(S.inflation+(Math.random()-.52)*.3,0,50);save();renderAll();}
+function buy(defs,key,target,label){if(!defs[key])return;let d=defs[key];if(target[key]){setMessage('این مورد قبلاً خریداری شده است.');return;}if(!spend(d[2]))return;target[key]=true;if(label==='infra')S.satisfaction=clamp(S.satisfaction+d[3],0,100);setMessage('✅ '+d[1]+' با موفقیت خریداری و فعال شد.');save();renderAll();}
+function renderItems(id,defs,target,label){$(id).innerHTML=Object.entries(defs).map(([k,d])=>`<div class="item ${target[k]?'owned':''}" onclick="buyItem('${label}','${k}')">${d[0]}<br>${d[1]}<span class="price">${target[k]?'فعال شد ✓':fmt(d[2])+' داریک'}</span></div>`).join('');}
+function buyItem(type,key){if(type==='equipment'&&key==='ship'&&!S.techs.maritime){openModal('قفل فناوری دریایی','<p>برای خرید ناو داستانی، ابتدا فناوری «دریایی» را از بخش فناوری‌ها خریداری کن.</p>');return;}let defs={infra:infraDefs,factory:factoryDefs,shop:shopDefs,tech:techDefs,equipment:equipmentDefs}[type];buy(defs,key,S[type==='infra'?'infra':type==='factory'?'factories':type==='shop'?'shops':type==='tech'?'techs':'equipment'],type);}
+
+function renderEmpireMap(){
+ const coords={
+ 'پارس':[390,285],'ماد':[335,235],'ایلام':[365,270],'بابل':[315,260],'آشور':[300,220],
+ 'ارمنستان':[290,185],'کاپادوکیه':[240,190],'لیدیه':[215,215],'فریگیه':[225,195],'ایونیه':[195,215],
+ 'هند':[500,350],'گنداره':[455,300],'باختر':[430,245],'سغد':[450,205],'خوارزم':[420,170],
+ 'پارت':[380,220],'هرات':[410,280],'زرنگ':[420,330],'رخج':[450,335],'کرمان':[430,365],
+ 'عربستان':[280,350],'فنیقیه':[220,270],'مصر':[170,360],'کیلیکیه':[250,235],'تراکیه':[180,165],'سکاییه':[390,125]
+ };
+ const g=$('purchasedCityPins'); if(!g)return;
+ g.innerHTML=(S.cities||[]).map(n=>{let p=coords[n];return p?`<circle cx="${p[0]}" cy="${p[1]}" r="9"><title>${n}</title></circle>`:''}).join('');
+ $('mapPurchasedCount').textContent=fmt((S.cities||[]).length);
+ $('mapPurchasedList').textContent=S.cities.length?'محدوده‌های ثبت‌شده: '+S.cities.join('، '):'هنوز شهری خریداری نشده است.';
+}
+
+function renderCities(){let select=$('citySelect');let cityNames=['پارس','ماد','ایلام','بابل','آشور','ارمنستان','کاپادوکیه','لیدیه','فریگیه','ایونیه','هند','گنداره','باختر','سغد','خوارزم','پارت','هرات','زرنگ','رخج','کرمان','عربستان','فنیقیه','مصر','کیلیکیه','تراکیه','سکاییه'];select.innerHTML='<option value="">انتخاب شهر...</option>'+cityNames.filter(n=>!S.cities.includes(n)).map(n=>`<option>${n}</option>`).join('');$('cities').innerHTML=S.cities.length?S.cities.map((c,i)=>`<div class="row"><span>${c}</span><button class="btn red" onclick="removeCity(${i})">حذف</button></div>`).join(''):'<div class="small">هنوز شهری نساخته‌ای.</div>';$('cityCount').textContent=fmt(S.cities.length);$('area').textContent=fmt(2000+S.cities.length*500)+' مترمربع';renderEmpireMap();}
+function buildCity(){let n=$('citySelect').value;if(!n)return setMessage('ابتدا شهر را انتخاب کن.');if(!spend(40000))return;S.cities.push(n);S.population+=500;S.satisfaction=clamp(S.satisfaction+2,0,100);setMessage('شهر '+n+' ساخته شد.');save();renderAll();}
+function removeCity(i){if(!confirm('این شهر حذف شود؟'))return;S.cities.splice(i,1);S.population=Math.max(5000,S.population-500);save();renderAll();}
+function renderStock(){$('stock').textContent=Object.keys(S.stock).length?Object.entries(S.stock).map(([k,v])=>k+': '+fmt(v)).join(' | '):'انبار خالی است.';}
+function sellProducts(){let total=0;for(let k in S.stock){total+=S.stock[k]*250;S.stock[k]=0;}if(!total)return setMessage('انبار محصولی ندارد.');S.gold+=total;setMessage('محصولات فروخته شد؛ درآمد '+fmt(total)+' داریک.');save();renderAll();}
+function collectTax(){let gain=Math.floor(S.population*S.taxRate/100*2);S.gold+=gain;S.satisfaction=clamp(S.satisfaction- Math.max(1,S.taxRate/10),0,100);S.inflation=clamp(S.inflation+.4,0,100);setMessage('درآمد مالیاتی: '+fmt(gain)+' داریک.');save();renderAll();}
+function recruit(){if(!spend(1500))return;S.army+=10;setMessage('۱۰ نیروی جدید به ساختار خدمات و امداد اضافه شد.');save();renderAll();}
+function farm(){S.food+=15;setMessage('۱۵ واحد آذوقه تولید شد.');save();renderAll();}
+function holdFestival(){if(!spend(5000))return;S.satisfaction=clamp(S.satisfaction+8,0,100);setMessage('جشن عمومی برگزار شد؛ رضایت افزایش یافت.');save();renderAll();}
+function donate(){if(!spend(3000))return;S.satisfaction=clamp(S.satisfaction+7,0,100);setMessage('کمک عمومی توزیع شد.');save();renderAll();}
+function rest(){S.stability=clamp(S.stability+2,0,100);S.satisfaction=clamp(S.satisfaction+1,0,100);setMessage('دولت یک دوره استراحت و بازبینی داشت.');save();renderAll();}
+function renderCountries(){let q=$('countrySearch').value.trim();let list=countries.filter(c=>c.name.includes(q));if(countryFilter==='sanctioned')list=list.filter(c=>S.sanctions.includes(c.name));if(countryFilter==='allies')list=list.filter(c=>S.allies.includes(c.name));const totalPages=Math.max(1,Math.ceil(list.length/15));countryPage=Math.min(countryPage,totalPages-1);const shown=list.slice(countryPage*15,(countryPage+1)*15);$('countryList').innerHTML=shown.map(c=>{let sanctioned=S.sanctions.includes(c.name),ally=S.allies.includes(c.name),conquered=S.countries.some(x=>x.name===c.name);return `<div class="row"><div><b>${c.name}</b><div class="meta">قدرت بازی: ${fmt(c.power)} ${sanctioned?' | تحریم‌شده':''} ${ally?' | متحد':''} ${conquered?' | تحت مدیریت':''}</div></div><div><button class="btn ${sanctioned?'gray':'red'}" onclick="toggleSanction('${c.name.replace(/'/g,"\\'")}')">${sanctioned?'رفع تحریم':'تحریم'}</button><button class="btn dark" onclick="countryDiplomacy('${c.name.replace(/'/g,"\\'")}')">دیپلماسی</button><button class="btn" onclick="openAttack('${c.name.replace(/'/g,"\\'")}')">چالش</button></div></div>`;}).join('')||'<div class="small">کشوری پیدا نشد.</div>';$('countryList').innerHTML+=list.length?`<div class="pager"><button class="btn dark" onclick="changeCountryPage(-1)" ${countryPage===0?'disabled':''}>قبلی</button><span class="small">صفحه ${countryPage+1} از ${totalPages} — ${list.length} کشور</span><button class="btn dark" onclick="changeCountryPage(1)" ${countryPage>=totalPages-1?'disabled':''}>بعدی</button></div>`:'';$('sanctionList').textContent=S.sanctions.length?S.sanctions.join('، '):'هنوز کشوری تحریم نشده است.';}
+function changeCountryPage(delta){countryPage=Math.max(0,countryPage+delta);renderCountries();}
+function setCountryFilter(f){countryFilter=f;countryPage=0;renderCountries();}
+function toggleSanction(name){let i=S.sanctions.indexOf(name);if(i>=0){S.sanctions.splice(i,1);S.stability=clamp(S.stability+1,0,100);setMessage('تحریم '+name+' لغو شد.');}else{S.sanctions.push(name);S.stability=clamp(S.stability-1,0,100);setMessage(name+' به فهرست تحریم‌ها اضافه شد.');}save();renderAll();}
+function countryDiplomacy(name){openModal('روابط دیپلماتیک با '+name,`<p>برای این کشور یک تصمیم دیپلماتیک انتخاب کن.</p><button class="btn green" onclick="makeAlly('${name.replace(/'/g,"\\'")}')">پیشنهاد دوستی — ۲۵۰۰۰ داریک</button><button class="btn red" onclick="toggleSanction('${name.replace(/'/g,"\\'")}');closeModal()">تحریم یا لغو تحریم</button>`);}
+function makeAlly(name){if(!spend(25000))return closeModal();if(!S.allies.includes(name))S.allies.push(name);S.sanctions=S.sanctions.filter(x=>x!==name);S.stability=clamp(S.stability+3,0,100);setMessage('با '+name+' رابطه دوستانه برقرار شد.');save();closeModal();renderAll();}
+const asianCountries=new Set('افغانستان|ارمنستان|آذربایجان|بحرین|بنگلادش|بوتان|برونئی|کامبوج|چین|قبرس|گرجستان|هند|اندونزی|ایران|عراق|اسرائیل|ژاپن|اردن|قزاقستان|کویت|قرقیزستان|لائوس|لبنان|مالزی|مالدیو|مغولستان|میانمار|نپال|کره شمالی|عمان|پاکستان|فلسطین|فیلیپین|قطر|عربستان سعودی|سنگاپور|کره جنوبی|سری‌لانکا|سوریه|تاجیکستان|تایلند|تیمور شرقی|ترکیه|ترکمنستان|امارات متحده عربی|ازبکستان|ویتنام|یمن|روسیه'.split('|'));
+function openAttack(name){selectedAttack=name;let c=countries.find(x=>x.name===name);if(!c)return setMessage('کشور موردنظر پیدا نشد.');let regional=!asianCountries.has(name);let heading=regional?'حمله فرا منطقه‌ای: ':'چالش کشور: ';openModal(heading+name,`<p>همه گزینه‌ها در این بخش رویدادهای کاملاً داستانی و امتیازی بازی هستند.</p><div class="grid"><button class="btn" onclick="launchAttack('دریایی')">حمله دریایی</button><button class="btn" onclick="launchAttack('زمینی')">حمله زمینی</button><button class="btn red" onclick="launchAttack('هسته‌ای')">حمله هسته‌ای</button><button class="btn" onclick="launchAttack('موشکی')">حمله موشکی</button></div><div class="notice">قدرت امتیازی کشور مقابل: ${fmt(c.power)}</div>`);} 
+function buildStoryNuclearMissile(){if(!S.techs.nuclear){openModal('قفل فناوری هسته‌ای','<p>برای ساخت موشک هسته‌ای داستانی، ابتدا فناوری هسته‌ای را خریداری کن.</p>');return;}if(!spend(500000))return;S.missiles['موشک هسته‌ای داستانی']=(S.missiles['موشک هسته‌ای داستانی']||0)+1;save();renderAll();openAttack(selectedAttack);setMessage('یک موشک هسته‌ای داستانی به موجودی بازی اضافه شد.');}
+function launchAttack(kind){let name=selectedAttack,c=countries.find(x=>x.name===name);if(!c)return closeModal();if(kind==='موشکی'&&(!S.techs.rocketry||!Object.entries(S.missiles).some(([k,v])=>k!=='موشک هسته‌ای داستانی'&&v>0))){openModal('شرط حمله موشکی','<p>شما موشک در اختیار نداری. ابتدا فناوری موشکی را بخر و سپس از بخش تجهیزات، موشک داستانی بساز.</p>');return;}
+if(kind==='دریایی'&&!S.equipment.ship){if(!S.techs.maritime){openModal('نیاز به فناوری دریایی','<p>برای خرید ناو باید اول فناوری دریایی را از بخش فناوری‌ها خریداری کنی.</p>');return;}openModal('ناو در اختیار نداری','<p>برای حمله دریایی باید یک ناو داستانی داشته باشی.</p><button class="btn" onclick="buyStoryShip()">خرید ناو داستانی — ۲۵۰٬۰۰۰ داریک</button>');return;}
+if(kind==='هسته‌ای'&&!S.techs.nuclear){openModal('نیاز به فناوری هسته‌ای','<p>برای ساخت موشک هسته‌ای داستانی، ابتدا فناوری هسته‌ای را خریداری کن.</p>');return;}
+if(kind==='هسته‌ای'&&!(S.missiles['موشک هسته‌ای داستانی']>0)){openModal('موشک هسته‌ای نداری','<p>برای این گزینه باید یک موشک هسته‌ای داستانی بسازی. ساخت آن فقط پس از خرید فناوری هسته‌ای فعال می‌شود.</p><button class="btn red" onclick="buildStoryNuclearMissile()">ساخت موشک هسته‌ای داستانی — ۵۰۰٬۰۰۰ داریک</button>');return;}
+if(kind==='زمینی'&&S.army<=0){setMessage('برای چالش زمینی باید نیروی زمینی داشته باشی.');return;}
+if(kind==='موشکی'){let key=Object.keys(S.missiles).find(k=>k!=='موشک هسته‌ای داستانی'&&S.missiles[k]>0);if(key)S.missiles[key]--;}
+if(kind==='هسته‌ای')S.missiles['موشک هسته‌ای داستانی']--;
+// ناو پس از رویداد دریایی در مالکیت بازیکن باقی می‌ماند.
+let impact=kind==='هسته‌ای'?3:kind==='موشکی'?2:kind==='دریایی'?1:1;S.gold=Math.max(0,S.gold-500*impact);S.stability=clamp(S.stability-1,0,100);S.satisfaction=clamp(S.satisfaction-1,0,100);S.lastChallenge={country:name,type:kind,result:'رویداد داستانی ثبت شد',time:Date.now()};save();closeModal();renderAll();openModal('بیانیه دولت '+name,`<p>دولت ${name} اعلام کرد: «این اقدام را بی‌پاسخ نمی‌گذاریم و در زمان مناسب واکنش نشان خواهیم داد.»</p><div class="notice danger">۱۰ ثانیه تا پاسخ داستانی کشور مقابل...</div>`);setTimeout(()=>{let loss=Math.max(100,Math.floor(S.gold*.0005));S.gold=Math.max(0,S.gold-loss);S.satisfaction=clamp(S.satisfaction-1,0,100);S.stability=clamp(S.stability-1,0,100);S.lastCounterAttack={country:name,type:'پاسخ محدود داستانی',loss,time:Date.now()};save();renderAll();if(!$('modal').classList.contains('hidden'))closeModal();openModal('گزارش پاسخ '+name,`<p>${name} یک پاسخ محدود و کاملاً داستانی ثبت کرد.</p><p>اثر مالی نمایشی: ${fmt(loss)} داریک</p><p>آسیب به وضعیت امپراتوری بسیار اندک بود.</p>`);},10000);setMessage('رویداد '+kind+' با '+name+' در بازی ثبت شد.');}
+function buyStoryShip(){if(!S.techs.maritime){openModal('قفل فناوری دریایی','<p>ابتدا فناوری دریایی را خریداری کن.</p>');return;}if(S.equipment.ship){setMessage('ناو داستانی را از قبل داری.');return;}if(!spend(250000))return;S.equipment.ship=true;save();renderAll();openAttack(selectedAttack);setMessage('ناو داستانی خریداری شد.');}
+function chooseChallenge(kind){let c=countries.find(x=>x.name===selectedAttack);if(!c)return closeModal();let myPower=S.army*30+Object.keys(S.equipment).filter(k=>S.equipment[k]).length*500+Object.keys(S.techs).filter(k=>S.techs[k]).length*300+S.stability*20;openModal('تأیید چالش',`<p>نوع رویداد: «${kind}»</p><p>امتیاز امپراتوری: ${fmt(myPower)} | امتیاز کشور مقابل: ${fmt(c.power)}</p><p>در صورت آغاز درگیری داستانی، کشور مقابل واکنش نشان می‌دهد.</p><button class="btn red" onclick="resolveChallenge()">آغاز چالش</button><button class="btn gray" onclick="closeModal()">انصراف</button>`);}
+function resolveChallenge(){let c=countries.find(x=>x.name===selectedAttack);if(!c){closeModal();return;}let myPower=S.army*30+Object.keys(S.equipment).filter(k=>S.equipment[k]).length*500+Object.keys(S.techs).filter(k=>S.techs[k]).length*300+S.stability*20;let chance=clamp(myPower/(myPower+c.power),.08,.88);let won=Math.random()<chance;S.lastChallenge={country:c.name,result:won?'پیروزی':'ناکامی',time:Date.now()};S.satisfaction=clamp(S.satisfaction+(won?1:-2),0,100);S.stability=clamp(S.stability+(won?-1:-3),0,100);if(won){S.gold+=Math.floor(c.power*.05);setMessage('در چالش داستانی با '+c.name+' موفق شدی؛ کشور بیانیه اعتراضی صادر کرد.');}else{setMessage('چالش با '+c.name+' به نتیجه نرسید؛ تنش دیپلماتیک بالا رفت.');}S.counterAttackPending=true;save();closeModal();renderAll();openModal('بیانیه رسمی '+c.name,`<p>دولت ${c.name} اعلام کرد: «این اقدام را بی‌پاسخ نمی‌گذاریم و در زمان مناسب واکنش نشان خواهیم داد.»</p><div class="notice danger">۱۰ ثانیه تا رویداد پاسخ داستانی کشور مقابل...</div>`);setTimeout(()=>{if(!S.counterAttackPending)return;S.counterAttackPending=false;let loss=Math.max(100,Math.floor(S.gold*.002));S.gold=Math.max(0,S.gold-loss);S.satisfaction=clamp(S.satisfaction-1,0,100);S.stability=clamp(S.stability-1,0,100);S.lastCounterAttack={country:c.name,loss,time:Date.now()};save();if($('modal')&&!$('modal').classList.contains('hidden'))closeModal();setMessage(c.name+' یک پاسخ داستانی محدود انجام داد؛ یک حمله نمادین ثبت شد و خسارت مالی اندکی وارد شد ('+fmt(loss)+' داریک).');renderAll();openModal('گزارش پاسخ کشور مقابل',`<p>${c.name} به وعده خود عمل کرد و یک پاسخ داستانی محدود انجام داد.</p><p>خسارت مالی امپراتوری: ${fmt(loss)} داریک</p><p>آسیب به رضایت و ثبات: بسیار اندک</p>`);},10000);}
+function renderPeople(){let html='<div class="small">۱۳ تصمیم رفاهی و ۷ تصمیم دشوار اقتصادی</div>';html+='<h3 style="font-size:13px;color:#28794d">تصمیم‌های به نفع مردم</h3>';positive.forEach((d,i)=>html+=`<div class="row"><div><b>${i+1}. ${d[0]}</b><div class="meta">اثر رضایت: +${d[1]} | هزینه: ${fmt(Math.abs(d[2])*10000)} داریک</div></div><button class="btn green" onclick="peopleDecision('p',${i})">اجرا</button></div>`);html+='<h3 style="font-size:13px;color:#9a2936">تصمیم‌های پرفشار</h3>';pressure.forEach((d,i)=>html+=`<div class="row"><div><b>${i+14}. ${d[0]}</b><div class="meta">اثر رضایت: ${d[1]} | فشار تورمی: +${d[2]}٪</div></div><button class="btn red" onclick="peopleDecision('h',${i})">اجرا</button></div>`);$('peopleOptions').innerHTML=html;}
+function peopleDecision(type,i){let d=(type==='p'?positive:pressure)[i];let cost=Math.abs(d[2])*10000;if(type==='p'&&cost&&!spend(cost))return;if(type==='p'){S.satisfaction=clamp(S.satisfaction+d[1],0,100);S.inflation=clamp(S.inflation+d[3],0,100);}else{S.satisfaction=clamp(S.satisfaction+d[1],0,100);S.taxRate=clamp(S.taxRate+1,1,50);S.inflation=clamp(S.inflation+d[2],0,100);S.stability=clamp(S.stability-2,0,100);}S.decisions.push(d[0]);setMessage('تصمیم اجرا شد: '+d[0]);save();renderAll();}
+function showUSThreat(){if(S.usThreatShown)return;S.usThreatShown=true;save();setTimeout(()=>{openModal('بیانیه هشدار ایالات متحده آمریکا', '<p>دولت ایالات متحده آمریکا در یک رویداد کاملاً داستانی اعلام می‌کند که از افزایش تنش‌ها نگران است و خواستار کاهش بحران دیپلماتیک است.</p>');},250);}
+function setEnrichment(v){S.enrichment=v;if(v===90){$('enrichAlert').className='notice danger';$('enrichAlert').textContent='هشدار داستانی: افزایش تنش بین‌المللی و احتمال بحران دیپلماتیک.';S.stability=clamp(S.stability-3,0,100);}else if(v===100){$('enrichAlert').className='notice danger';$('enrichAlert').textContent='تهدید داستانی آمریکا: دولت ایالات متحده درباره ادامه این وضعیت هشدار رسمی صادر کرد.';S.stability=clamp(S.stability-8,0,100);S.satisfaction=clamp(S.satisfaction-3,0,100);showUSThreat();}else{$('enrichAlert').className='notice';$('enrichAlert').textContent='سطح برنامه در بازی روی '+v+'٪ تنظیم شد؛ پیامد دیپلماتیک محدود.';}save();renderAll();}
+function renderMissiles(){$('missileList').innerHTML=fictionalMissiles.map((m,i)=>`<div class="row"><div><b>🚀 ${m[0]}</b><div class="meta">${m[1]} | هزینه بازی: ${fmt(m[2])} داریک</div></div><button class="btn" onclick="buyMissile(${i})">خرید</button></div>`).join('');let count=Object.values(S.missiles).reduce((a,b)=>a+b,0);$('missileTotal').textContent='تا الان '+fmt(count)+' واحد تجهیزات داستانی خریداری شده است.'+(S.missiles['موشک هسته‌ای داستانی']?' | موشک هسته‌ای داستانی: '+fmt(S.missiles['موشک هسته‌ای داستانی']):'');}
+function buyMissile(i){if(!S.techs.rocketry){setMessage('ابتدا فناوری موشکی را از بخش فناوری‌ها خریداری کن.');openModal('قفل فناوری', '<p>برای باز شدن خرید تجهیزات موشکی داستانی، ابتدا باید فناوری «موشکی» را خریداری کنی.</p>');return;}let m=fictionalMissiles[i];if(!m)return;if(!spend(m[2]))return;S.missiles[m[0]]=(S.missiles[m[0]]||0)+1;setMessage('یک واحد '+m[0]+' به موجودی بازی اضافه شد.');save();renderAll();}
+function renderAchievements(){let unlocked=S.achievements;const totalPages=Math.max(1,Math.ceil(achievements.length/10));achievementPage=Math.min(achievementPage,totalPages-1);let html=achievements.slice(achievementPage*10,(achievementPage+1)*10).map((a,j)=>{let i=achievementPage*10+j;let done=unlocked.includes(i);return `<div class="row"><div><b>${done?'🏅':'🔒'} ${i+1}. ${a[0]}</b><div class="meta">${done?'دریافت‌شده':'هنوز دریافت نشده'}</div></div><button class="btn dark" onclick="achievementInfo(${i})">⋮</button></div>`;}).join('');$('achievementList').innerHTML=html+`<div class="pager"><button class="btn dark" onclick="changeAchievementPage(-1)" ${achievementPage===0?'disabled':''}>قبلی</button><span class="small">صفحه ${achievementPage+1} از ${totalPages} — ${achievements.length} دستاورد</span><button class="btn dark" onclick="changeAchievementPage(1)" ${achievementPage>=totalPages-1?'disabled':''}>بعدی</button></div>`;}
+function changeAchievementPage(delta){achievementPage=Math.max(0,Math.min(Math.ceil(achievements.length/10)-1,achievementPage+delta));renderAchievements();}
+function achievementInfo(i){openModal('دستاورد: '+achievements[i][0],'<p>'+achievements[i][1]+'</p>');}
+function checkAchievements(){let checks=[()=>true,()=>S.gold>=1e7,()=>S.gold>=1e8,()=>S.cities.length>=3,()=>S.cities.length>=10,()=>Object.keys(S.infra).filter(k=>S.infra[k]).length>=5,()=>Object.keys(S.factories).filter(k=>S.factories[k]).length>=3,()=>Object.keys(S.shops).filter(k=>S.shops[k]).length>=3,()=>Object.keys(S.techs).filter(k=>S.techs[k]).length>=3,()=>S.allies.length>=3,()=>S.sanctions.length>=3,()=>S.decisions.filter(x=>positive.some(p=>p[0]===x)).length>=5,()=>S.satisfaction>=90,()=>S.population>=10000,()=>Object.values(S.stock).reduce((a,b)=>a+b,0)>=100,()=>S.gold>6000000,()=>S.stability>=95,()=>S.taxRate!==10,()=>Object.keys(S.techs).filter(k=>S.techs[k]).length===Object.keys(techDefs).length,()=>Object.keys(S.infra).filter(k=>S.infra[k]).length===Object.keys(infraDefs).length,()=>Object.keys(S.shops).filter(k=>S.shops[k]).length===Object.keys(shopDefs).length,()=>Object.keys(S.factories).filter(k=>S.factories[k]).length===Object.keys(factoryDefs).length,()=>countries.length===195,()=>!!S.statement,()=>S.allies.length>=5,()=>S.inflation<5,()=>S.decisions.includes('جشنواره فرهنگی'),()=>S.decisions.includes('کمک به خانواده‌های نیازمند'),()=>!!S.equipment.coast,()=>!!S.equipment.solar,()=>!!S.infra.school&&!!S.infra.university,()=>!!S.infra.hospital,()=>Object.keys(S.infra).filter(k=>S.infra[k]&&infraDefs[k][1]==='پارک شهری').length>=3,()=>!!S.equipment.rescue,()=>!!S.equipment.cyber,()=>!!S.factories.farm,()=>!!S.factories.food,()=>S.gold>=5000000,()=>S.satisfaction>=95,()=>Date.now()-S.createdAt>=600000,()=>S.decisions.length>=10,()=>S.allies.length>=10,()=>S.stability>=80,()=>S.decisions.filter(x=>positive.some(p=>p[0]===x)).length>=13,()=>S.gold>=50000000,()=>Object.keys(S.techs).filter(k=>S.techs[k]).length>=5,()=>!!S.infra.road&&!!S.infra.rail&&!!S.infra.metro,()=>S.stability>=90,()=>S.achievements.length>=49];checks.forEach((fn,i)=>{try{if(fn()&&!S.achievements.includes(i))S.achievements.push(i);}catch(e){}});}
+function changeReligion(){S.religion=$('religionSelect').value;S.satisfaction=clamp(S.satisfaction-2,0,100);setMessage('تنظیمات نمایشی کشور به‌روزرسانی شد.');save();renderAll();}
+function marry(){if(!spend(500))return;S.marriages++;S.population+=100;S.satisfaction=clamp(S.satisfaction+2,0,100);setMessage('رویداد خانوادگی ثبت شد.');save();renderAll();}
+function haveChild(){if(!spend(100))return;S.children++;S.population+=50;setMessage('عضو جدید به جمعیت اضافه شد.');save();renderAll();}
+function toggleStrait(){S.straitOpen=!S.straitOpen;S.straitIncome=S.straitOpen?0:200;if(!S.straitOpen)S.gold+=200;setMessage(S.straitOpen?'تنگه در وضعیت باز قرار گرفت.':'تنگه در وضعیت بسته نمایشی قرار گرفت؛ درآمد +۲۰۰ داریک.');save();renderAll();}
+function saveStatement(){let t=$('statementInput').value.trim();if(!t)return alert('متن بیانیه را بنویس.');S.statement=t;$('statementInput').value='';save();renderAll();setMessage('بیانیه رسمی ثبت شد.');}
+function renderRanking(){const realOrder=['ایالات متحده آمریکا','چین','روسیه','هند','ژاپن','آلمان','بریتانیا','فرانسه','کره جنوبی','ایتالیا','ترکیه','برزیل','کانادا','اسرائیل','استرالیا','اسپانیا','اندونزی','عربستان سعودی','هلند','مکزیک','ایران','سوئیس','لهستان','سوئد','بلژیک','آرژانتین','نروژ','امارات متحده عربی','سنگاپور','پاکستان'];let my=S.army*30+S.gold/1000+Object.keys(S.infra).filter(k=>S.infra[k]).length*500+Object.keys(S.techs).filter(k=>S.techs[k]).length*1000;let arr=realOrder.map((name,i)=>({name,power:300000-i*8500}));arr.push({name:'امپراتوری ویکتور Pro-Lite',power:my,mine:true});arr.sort((a,b)=>b.power-a.power);let rank=arr.findIndex(x=>x.mine)+1;$('rank').textContent='#'+rank;$('ranking').innerHTML='<div class="small">رتبه‌بندی نمایشی بر پایه فهرستی از کشورهای واقعی؛ امتیازها فقط برای بازی هستند.</div>'+arr.slice(0,15).map((x,i)=>`<div class="row"><b>${i+1}. ${x.name} ${x.mine?'👑':''}</b><span>${fmt(x.power)}</span></div>`).join('');}
+function renderAll(){ $('gold').textContent=fmt(S.gold);$('army').textContent=fmt(S.army);$('food').textContent=fmt(S.food);$('sat').textContent=fmt(S.satisfaction)+'٪';$('pop').textContent=fmt(S.population);$('inflation').textContent=S.inflation.toFixed(1)+'٪';$('taxRate').textContent=S.taxRate+'٪';$('stability').textContent=Math.floor(S.stability)+'٪';$('enrichValue').textContent=S.enrichment+'٪';if(S.enrichment>=100){$('enrichAlert').className='notice danger';$('enrichAlert').textContent='تهدید داستانی آمریکا: دولت ایالات متحده درباره ادامه این وضعیت هشدار رسمی صادر کرده است.';}$('religionSelect').value=S.religion||'شیعه';$('marriages').textContent=fmt(S.marriages||0);$('children').textContent=fmt(S.children||0);$('straitStatus').textContent=S.straitOpen?'باز':'بسته';$('straitIncome').textContent=fmt(S.straitIncome||0);$('statementDisplay').textContent=S.statement||'هنوز بیانیه‌ای ثبت نشده است.';$('alerts').innerHTML=(S.satisfaction<25?'<div class="notice danger">هشدار: رضایت عمومی پایین است.</div>':'')+(S.stability<35?'<div class="notice danger">هشدار: ثبات سیاسی کاهش یافته است.</div>':'');renderCities();renderItems('infraList',infraDefs,S.infra,'infra');renderItems('factoryList',factoryDefs,S.factories,'factory');renderItems('shopList',shopDefs,S.shops,'shop');renderItems('techList',techDefs,S.techs,'tech');renderItems('equipmentList',equipmentDefs,S.equipment,'equipment');renderStock();renderCountries();renderPeople();renderMissiles();checkAchievements();renderAchievements();renderRanking();save();}
+function exportSave(){save();let code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('saveCode').value=code;setMessage('کد ذخیره آماده شد.');}
+function importSave(){let code=$('saveCode').value.trim();if(!code)return alert('کد ذخیره را وارد کن.');try{let data=JSON.parse(decodeURIComponent(escape(atob(code))));if(!data||typeof data!=='object'||!Number.isFinite(Number(data.gold)))throw Error();S={...defaults(),...data,version:VERSION};save();alert('ذخیره با موفقیت بازیابی شد.');if(S.playerName)showGame();else renderAll();}catch(e){alert('کد نامعتبر یا ناقص است.');}}
+async function copySave(){let t=$('saveCode').value;if(!t)return alert('ابتدا کد بساز.');try{await navigator.clipboard.writeText(t);setMessage('کد ذخیره کپی شد.');}catch(e){$('saveCode').select();document.execCommand('copy');setMessage('کد انتخاب شد؛ در صورت نیاز کپی کن.');}}
+function downloadSave(){let t=$('saveCode').value;if(!t){exportSave();t=$('saveCode').value;}let a=document.createElement('a'),u=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='toofan-plus-save.txt';a.click();URL.revokeObjectURL(u);}
+initGamePages();load();if(S.playerName)showGame();
+</script>
+</body></html>
