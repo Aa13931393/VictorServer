@@ -1,10 +1,11 @@
+
 name: Build Victor Empire APK
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'VictorEmpire_Android_8.0_Source.zip'
+      - '*.zip'
       - '.github/workflows/main.yml'
 
 permissions:
@@ -34,18 +35,31 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract Project
+      - name: Find and Extract Project
         run: |
-          unzip -q VictorEmpire_Android_8.0_Source.zip -d android-src
+          ZIP_FILE=$(find . -maxdepth 1 -type f -iname '*.zip' | head -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "No project ZIP found"
+            exit 1
+          fi
+          echo "Using: $ZIP_FILE"
+          mkdir android-src
+          unzip -q "$ZIP_FILE" -d android-src
 
       - name: Build APK
         run: |
-          cd android-src/VictorEmpire_Android
+          PROJECT_FILE=$(find android-src -type f -name settings.gradle -o -name settings.gradle.kts | head -n 1)
+          if [ -z "$PROJECT_FILE" ]; then
+            echo "Gradle project not found"
+            exit 1
+          fi
+          PROJECT_DIR=$(dirname "$PROJECT_FILE")
+          cd "$PROJECT_DIR"
           gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Victor-Empire-8.0-APK
-          path: android-src/VictorEmpire_Android/app/build/outputs/apk/debug/app-debug.apk
+          path: android-src/**/build/outputs/apk/debug/*.apk
           if-no-files-found: error
